@@ -4,7 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>MailDesk Ukhuwah</title>
+
+  <link rel="icon" type="image/png" href="/favicon.png">
 
   <style>
     * {
@@ -28,18 +31,27 @@
       border: none;
     }
   </style>
-
-  <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 
 <body>
 
   <iframe
-    src="https://script.google.com/macros/s/AKfycbxz9wkLuyd1hFzQYJ5jqCOBkchtt3u1Y59A1cscUGTDxywqb1aflMSgMknmDlbZ81I/exec"
+    id="maildeskFrame"
     title="MailDesk Ukhuwah"
     allow="clipboard-read; clipboard-write; fullscreen"
     allowfullscreen>
   </iframe>
+
+  <script>
+    const gasUrl =
+      "https://script.google.com/macros/s/AKfycbxz9wkLuyd1hFzQYJ5jqCOBkchtt3u1Y59A1cscUGTDxywqb1aflMSgMknmDlbZ81I/exec";
+
+    // Meneruskan parameter URL ke Google Apps Script
+    const query = window.location.search;
+
+    document.getElementById("maildeskFrame").src =
+      gasUrl + query;
+  </script>
 
 </body>
 </html>
